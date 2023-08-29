@@ -5,8 +5,10 @@ journey
 	title WebGL Automatic Build and Deployment
 	section Prepare files for deployment
         Git LFS Sample:6: Unity Build
-		Stash and Restore:6: Unity Build
+		Stash:6: Unity Build
+        Restore:6: Unity Build
 		Clean Target: 6: Unity Build
+        Push: 6: Unity Build
         Apply Stash: 6: Unity Build
         Relocate Files: 6: Unity Build
         Push: 6: Unity Build
@@ -16,7 +18,7 @@ journey
 
 ```mermaid
 ---
-title: Git workflow
+title: Job details - Git workflow
 ---
 gitGraph
    commit
@@ -26,10 +28,11 @@ gitGraph
    commit
    checkout main
    merge feature-branch
+   commit id: "Stash build and reset" type: REVERSE
    branch gh-pages
    checkout gh-pages
-   commit id: "Cleaning branch" type: REVERSE
-   commit id: "Deployment" type: HIGHLIGHT
+   commit id: "Cleaning branch" type: HIGHLIGHT
+   commit id: "Deployment: Applied & relocated stash" type: HIGHLIGHT
 ```
 
 This repository contains a Unity WebGL project that is automatically built by using Github Actions and following certain rules.
